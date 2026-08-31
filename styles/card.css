@@ -1,0 +1,210 @@
+/**
+ * card.css — the Formula Card itself.
+ * Shared verbatim between builder.html's preview panel and viewer.html.
+ */
+
+.fcard {
+  background: var(--paper-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-4);
+  font-family: var(--font-body);
+  color: var(--ink);
+}
+
+.fcard-meta {
+  display: flex;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.badge {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  padding: 3px 9px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+}
+
+.badge-subject {
+  background: var(--steel);
+  color: #fff;
+}
+
+.badge-topic {
+  background: transparent;
+  color: var(--ink-soft);
+  border: 1px solid var(--border);
+}
+
+.fcard-section {
+  margin-bottom: var(--space-4);
+}
+.fcard-section:last-child { margin-bottom: 0; }
+
+.fcard-label {
+  font-family: var(--font-label);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin: 0 0 var(--space-2) 0;
+}
+
+.fcard-about {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.fcard-diagram {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  margin: 0 auto;
+}
+
+.fcard-formula {
+  background: var(--steel-dim);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-4);
+  font-size: 19px;
+  overflow-x: auto;
+  text-align: center;
+}
+.fcard-formula .katex { font-size: 1.15em; }
+
+.term-list { display: flex; flex-direction: column; gap: var(--space-2); }
+
+.term-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  font-size: 14px;
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--border);
+}
+.term-row:last-child { border-bottom: none; }
+
+.term-symbol {
+  font-family: var(--font-mono);
+  color: var(--steel);
+  min-width: 28px;
+  font-size: 15px;
+}
+
+.term-arrow { color: var(--ink-faint); }
+
+.term-meaning { color: var(--ink); }
+
+.fcard-list {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Key Assumptions gets the one deliberate accent color in the whole app —
+   the user was explicit that this field is not decorative, it's core. */
+.assumptions-block {
+  background: var(--rust-dim);
+  border-left: 3px solid var(--rust);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3) var(--space-4);
+}
+.assumptions-block .fcard-label { color: var(--rust); }
+.assumptions-block .fcard-list { color: #5c3216; }
+
+.sister-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.sister-chip {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: transparent;
+  border: 1px solid var(--steel);
+  color: var(--steel);
+  border-radius: var(--radius-sm);
+  padding: 6px 10px;
+}
+.sister-chip:hover { background: var(--steel-dim); }
+
+/* ---- Recall (blanked) state ---- */
+
+.fcard-recall .recall-blank .blank-box {
+  border: 1.5px dashed var(--ink-faint);
+  border-radius: var(--radius-sm);
+  padding: var(--space-4);
+  color: var(--ink-faint);
+  font-size: 13px;
+  font-style: italic;
+  text-align: center;
+  background: repeating-linear-gradient(
+    135deg,
+    transparent,
+    transparent 8px,
+    rgba(0,0,0,0.02) 8px,
+    rgba(0,0,0,0.02) 16px
+  );
+}
+
+.recall-note {
+  font-size: 12px;
+  color: var(--ink-soft);
+  margin: 0 0 var(--space-3) 0;
+}
+
+.checklist {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 14px;
+  padding: 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--paper-raised);
+}
+
+.check-row input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--steel);
+  flex-shrink: 0;
+}
+
+/* highlighted "review this" state, applied via JS to a missed section */
+.fcard-section.missed {
+  outline: 2px solid var(--rust);
+  outline-offset: 4px;
+  border-radius: var(--radius-sm);
+  animation: missed-pulse 1.6s ease-in-out 1;
+}
+@keyframes missed-pulse {
+  0% { background: var(--rust-dim); }
+  100% { background: transparent; }
+}
+
+.math-error {
+  color: var(--rust);
+  font-family: var(--font-mono);
+  font-size: 13px;
+}

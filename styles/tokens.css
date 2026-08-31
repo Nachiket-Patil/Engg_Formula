@@ -1,0 +1,83 @@
+/**
+ * tokens.css — shared design tokens
+ *
+ * Direction: a drafting-table / technical-notebook feel, since the content
+ * itself is hand-drawn engineering diagrams and formulas. Paper base,
+ * blueprint-steel accent for structure, a rust/hazard tone reserved for the
+ * one field the user explicitly said is most critical: Key Assumptions.
+ * System fonts only — this has to work fully offline on a laptop and a
+ * phone with no network.
+ */
+
+:root {
+  /* -- palette -- */
+  --paper: #f5f6f2;
+  --paper-raised: #ffffff;
+  --graph-line: #d7dedb;
+  --ink: #1c2b30;
+  --ink-soft: #55666b;
+  --ink-faint: #8b9a9d;
+  --steel: #2b5876;
+  --steel-dim: #e4ecf1;
+  --rust: #b8571e;
+  --rust-dim: #f6e6dc;
+  --ok: #2f6d4f;
+  --border: #cdd6d2;
+
+  /* -- type -- */
+  --font-body: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-label: "Segoe UI Semibold", "Segoe UI", -apple-system, Roboto, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "Consolas", "Liberation Mono", Menlo, monospace;
+
+  /* -- scale -- */
+  --radius-sm: 3px;
+  --radius: 6px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* faint graph-paper texture, used behind editing surfaces */
+.graph-bg {
+  background-image:
+    linear-gradient(var(--graph-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--graph-line) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-color: var(--paper);
+}
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+}
+
+a { color: var(--steel); }
+
+::selection { background: var(--steel-dim); }
+
+/* visible keyboard focus everywhere */
+:focus-visible {
+  outline: 2px solid var(--steel);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

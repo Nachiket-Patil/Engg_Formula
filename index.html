@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Formula Mastery</title>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/card.css">
+<link rel="stylesheet" href="styles/viewer.css">
+</head>
+<body class="viewer-body">
+
+  <!-- HOME -->
+  <div class="home-screen" id="homeScreen">
+    <h1 class="home-title">Formula Mastery</h1>
+    <p class="home-sub">Pick a subject and a mode to start revising.</p>
+
+    <div id="homeError"></div>
+
+    <p class="field-label-lg">Subject</p>
+    <div class="subject-select-row" id="subjectSelectRow">
+      <p class="empty-note">No subjects added yet on this phone — add one below.</p>
+    </div>
+    <div class="add-subject-row">
+      <input type="text" id="addSubjectInput" placeholder="Subject code, e.g. SOM" maxlength="12">
+      <button type="button" id="addSubjectBtn">Add</button>
+    </div>
+
+    <div style="height: var(--space-5);"></div>
+
+    <p class="field-label-lg">Revision mode</p>
+    <div class="mode-row">
+      <button type="button" class="mode-btn selected" data-mode="sequential">
+        <span class="mb-title">Sequential</span>
+        <span class="mb-desc">In stored order — good for a new topic</span>
+      </button>
+      <button type="button" class="mode-btn" data-mode="random">
+        <span class="mb-title">Random</span>
+        <span class="mb-desc">Shuffled — good for broad revision</span>
+      </button>
+    </div>
+
+    <button type="button" class="start-btn" id="startBtn" disabled>Select a subject to start</button>
+  </div>
+
+  <!-- SESSION -->
+  <div id="sessionScreen" class="session-flex" style="display:none;">
+    <div class="session-header">
+      <button type="button" class="session-exit" id="sessionExit" title="End session">&larr;</button>
+      <span class="session-progress" id="sessionProgress"></span>
+      <span class="session-mode-tag" id="sessionModeTag"></span>
+    </div>
+    <div class="card-stage" id="cardStage"></div>
+    <div class="action-bar" id="actionBar"></div>
+  </div>
+
+  <!-- SUMMARY -->
+  <div class="summary-screen" id="summaryScreen" style="display:none;">
+    <div class="summary-big" id="summaryCount">0</div>
+    <div class="summary-label">cards reviewed</div>
+    <p class="summary-line" id="summaryRepeat"></p>
+    <div class="action-bar" style="position:static; border:none; max-width: 320px; margin-top: var(--space-5);">
+      <button type="button" class="action-secondary" id="summaryHome">Back to home</button>
+      <button type="button" class="action-primary" id="summaryAgain">Revise again</button>
+    </div>
+  </div>
+
+  <script src="vendor/katex/katex.min.js"></script>
+  <script src="scripts/card-render.js"></script>
+  <script src="scripts/viewer.js"></script>
+</body>
+</html>
