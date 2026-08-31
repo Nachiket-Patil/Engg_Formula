@@ -1,0 +1,27 @@
+{
+  "code": "FLUID",
+  "name": "Fluid mechanics",
+  "cards": [
+    {
+      "id": "FLUID-PRE-001",
+      "topic": "Pressure tubes",
+      "about": "We can calculate how much pressure is applied on a body\nand",
+      "formula": "P=\\dfrac{\\rho gV}{H}",
+      "diagram": "FLUID-PRE-001.png",
+      "terms": [
+        {
+          "symbol": "\\rho",
+          "meaning": "Density"
+        }
+      ],
+      "assumptions": [
+        "Cylinder must be thick"
+      ],
+      "whereApplied": [
+        "All fluids"
+      ],
+      "sisters": [],
+      "subject": "FLUID"
+    }
+  ]
+}
